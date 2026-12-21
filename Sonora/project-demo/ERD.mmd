@@ -1,0 +1,65 @@
+erDiagram
+    users {
+        INTEGER id PK
+        TEXT name
+        TEXT email UK
+        TEXT password
+        TEXT address
+        TEXT role
+    }
+    suppliers {
+        INTEGER id PK
+        TEXT name UK
+    }
+    products {
+        INTEGER id PK
+        TEXT name UK
+        TEXT category
+        INTEGER photo
+        INTEGER price
+        INTEGER stock
+        INTEGER threshold
+        INTEGER supplier FK
+    }
+    cart {
+        INTEGER customer PK, FK
+        INTEGER product PK, FK
+        INTEGER qty
+    }
+    promos {
+        TEXT code PK
+        INTEGER percent
+        INTEGER active
+    }
+    orders {
+        INTEGER id PK
+        INTEGER customer FK
+        TEXT placed
+        TEXT address
+        TEXT promo FK
+        TEXT method
+        TEXT receipt UK
+    }
+    lines {
+        INTEGER order_id PK, FK
+        INTEGER product PK, FK
+        INTEGER qty
+        INTEGER unit_price
+    }
+    purchases {
+        INTEGER id PK
+        INTEGER product FK
+        INTEGER supplier FK
+        INTEGER qty
+        TEXT placed
+        TEXT received
+    }
+    users ||--o{ cart : owns
+    products ||--o{ cart : appears_in
+    users ||..o{ orders : places
+    promos |o..o{ orders : discounts
+    orders ||--o{ lines : contains
+    products ||--o{ lines : sold_in
+    suppliers ||..o{ products : supplies
+    suppliers ||..o{ purchases : fulfills
+    products ||..o{ purchases : replenished_by

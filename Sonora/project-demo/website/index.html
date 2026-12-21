@@ -1,0 +1,131 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><link rel=icon href="data:,"><title>Sonora — Audio Store</title>
+<style>
+@font-face{font-family:Manrope;src:url(/font.woff2);font-weight:200 800}
+*{box-sizing:border-box}body{margin:0;color:#181816;font:15px Manrope,Arial,sans-serif}button,input,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px;border-radius:30px}button:hover{background:#eee}button:disabled{opacity:.45;cursor:default}svg{width:21px;height:21px;vertical-align:middle;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.8}
+.wrap{width:min(91%,1250px);margin:auto}header,.row,nav,.bar,.chips{display:flex;align-items:center;gap:14px}header,.bar{justify-content:space-between}header{height:84px}.logo{font-size:29px;font-weight:800;letter-spacing:-1.7px;padding:0}.logo svg{width:37px;height:37px;background:#ffcf21;border-radius:12px;padding:4px;stroke-width:2.5}.black,.selected{background:#181816;color:white;padding:13px 22px}.black:hover,.selected:hover{background:#333}.yellow{background:#ffd326;padding:13px 20px}.yellow:hover{background:#ffbf00}.count{color:black;background:#ffd326;padding:3px 6px;font-size:12px;border-radius:30px}
+.hero{background:#ffcf21;position:relative;isolation:isolate;overflow:hidden;border-radius:26px;padding:4% 5%;margin:6px 0 38px}.hero:before{content:"";position:absolute;inset:0;background:url(img/1.jpg) right 49%/59% auto no-repeat;mask-image:linear-gradient(90deg,transparent 41%,black 65%);z-index:-1}
+h1,h2,h3{font-weight:800}h1,h2,h3,p{margin:0}h1{font-size:clamp(54px,6.1vw,86px);letter-spacing:-.067em;line-height:.95;margin:18px 0}h2{font-size:32px;letter-spacing:-1.45px}h3{letter-spacing:-.5px;font-size:19px}p{line-height:1.55;color:#65655e}.hero p{color:#312811;margin:0 0 24px;font-size:16px}.label,small,th{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;font-weight:bold}.label{display:flex;align-items:center;gap:9px}.label:before{content:"";width:26px;border-top:2px solid}.hero .black{padding:15px 24px}.hero .black svg{margin-left:14px}.tag{position:absolute;bottom:24px;right:29px;background:#ffffffdf;border-radius:30px;padding:10px 16px;font-size:13px;font-weight:bold}
+input,select{width:100%;padding:13px;border:1px solid #dadad5;background:white;border-radius:11px;min-width:0}input:focus,select:focus{outline:2px solid #e8b820}.search{position:relative;width:min(320px,100%)}.search svg{position:absolute;left:14px;top:12px}.search input{padding-left:44px;border-radius:30px;background:#f8f8f6}.chips{gap:8px;flex-wrap:wrap;margin:20px 0 24px}.chips button,.soft{background:#f3f3f0;padding:11px 18px;font-size:14px}.chips button.selected,.chips button:hover,.soft:hover{background:#191917;color:white}.chips select{margin-left:auto;width:auto;border:0;font-size:14px;font-weight:bold}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:30px 21px}.photo{width:100%;aspect-ratio:1.25;border-radius:18px;position:relative;overflow:hidden;padding:0;background:#eee}.photo img{width:100%;height:100%;object-fit:cover;transition:.35s}.photo:hover img{transform:scale(1.06)}.badge{display:inline-flex;align-items:center;gap:6px;border-radius:30px;padding:7px 11px;font-size:12px;font-weight:600;background:white;white-space:nowrap}.photo .badge{position:absolute;left:12px;top:12px}.badge:before{content:'';background:#28a26a;width:7px;height:7px;border-radius:10px}.low:before{background:#ec9913}.out:before{background:#aaa}.details{padding:15px 2px}.details h3{margin:5px 0 8px}.details small,th,small{color:#74746c}.plus{padding:11px;border-radius:50%}footer{margin-top:60px;padding:22px 0;border-top:1px solid #eee;color:#777;font-size:13px}
+dialog{border:0;border-radius:22px;width:min(450px,94vw);padding:26px;color:inherit}dialog::backdrop{background:#12120fc2;backdrop-filter:blur(4px)}dialog h2{font-size:26px}dialog img{width:100%;height:235px;object-fit:cover;border-radius:14px}form,.stack{display:grid;gap:16px;margin-top:18px;grid-template-columns:minmax(0,1fr)}label{font-weight:600;font-size:14px;display:grid;gap:7px}label input,label select{font-weight:400}.panel,article{border:1px solid #e4e4df;border-radius:18px;padding:22px}.panel{background:#f8f8f5}.split{display:grid;grid-template-columns:1.55fr 1fr;align-items:start;gap:22px;margin-top:22px}.thumb{width:56px;height:56px;object-fit:cover;border-radius:12px}.line{border-bottom:1px solid #eee;padding:16px 0}.qty{gap:4px;border-radius:30px;background:#f4f4f1}.qty button{padding:9px 12px}.table{overflow:auto}table{border-collapse:collapse;width:100%;text-align:left;white-space:nowrap}td,th{padding:14px 12px;border-bottom:1px solid #eee}td button{font-size:13px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metrics article:first-child{background:#ffda46;border:none}.metrics h2{margin-top:10px;font-size:25px}#toast{display:none;position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#181816;color:white;padding:14px 22px;border-radius:15px;z-index:5;max-width:95vw;width:max-content}#error{color:#ae3219;font-weight:bold;margin-top:10px}.muted{color:#73736a}.empty{padding:40px 0;grid-column:1/-1}main{min-height:62vh}hr{border:0;border-top:1px solid #eee;margin:12px 0}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,1fr)}.split{grid-template-columns:1fr}nav,.row{gap:6px}.tag{display:none}.hero:before{background-size:68%;background-position:130% center}.hero p{max-width:49%}}
+@media(max-width:700px){header{height:auto;padding:16px 0;flex-wrap:wrap;gap:5px}.logo{font-size:23px}.logo svg{width:30px;height:30px}nav{gap:1px}nav button,nav .black{font-size:13px;padding:9px;gap:4px}nav span.hide,.hide{display:none}.grid{grid-template-columns:repeat(2,1fr);gap:15px 11px}.hero{padding:26px 18px;margin-bottom:24px;border-radius:18px}.hero:before{background-size:82% 86%;background-position:190% 50%;mask-image:linear-gradient(90deg,transparent 42%,black 65%),linear-gradient(transparent 7%,black 22%,black 78%,transparent 93%);mask-composite:intersect}.hero h1{font-size:clamp(36px,8vw,50px);margin:14px 0}.hero p{font-size:13px;margin-bottom:16px}.hero .black{padding:10px 14px;font-size:13px}.label{font-size:9px}.bar{flex-wrap:wrap;gap:8px}.search{width:100%}.chips{gap:5px;margin:14px 0}.chips button,.chips select{font-size:12px;padding:9px}.chips select{padding:6px}.photo{aspect-ratio:1}.photo .badge{top:7px;left:7px;font-size:10px;padding:5px 7px}.details{font-size:13px;padding:9px 0}.details h3{font-size:16px}.plus{padding:7px}.plus svg{width:16px;height:16px}small{font-size:9px}h2{font-size:26px}.metrics{grid-template-columns:1fr}.metrics article{padding:14px;display:flex;align-items:center;justify-content:space-between}.metrics h2{font-size:19px;margin:0}article,.panel{padding:14px}.thumb{width:40px;height:40px}.line{gap:12px}dialog{padding:20px}}
+</style>
+<div class=wrap><header></header><main></main><footer class=bar>© 2026 Sonora Audio <span>Alexandria, Egypt &nbsp; / &nbsp; EGP</span></footer></div>
+<dialog></dialog><div id=toast role=status></div>
+<script>
+const $=s=>document.querySelector(s),main=$('main'),modal=$('dialog')
+const icons={wave:'M3 10v4M7.5 6v12M12 3v18M16.5 7v10M21 10v4',user:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 0 1 16 0',bag:'M4 7h16l1 14H3zM8 9V6a4 4 0 1 1 8 0v3',search:'M18 10a7.5 7.5 0 1 1-15 0 7.5 7.5 0 1 1 15 0M16 16l5 5',plus:'M5 12h14M12 5v14',arrow:'M3 12h18M14 5l7 7-7 7',close:'M6 6l12 12M6 18L18 6',orders:'M4 6l8-4 8 4v12l-8 4-8-4zM4 6l8 4 8-4M12 10v12'}
+const icon=k=>`<svg viewBox="0 0 24 24"><path d="${icons[k]}"/></svg>`
+const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+const money=n=>'EGP '+(n/100).toLocaleString('en-US',{maximumFractionDigits:2})
+const btn=(t,f,c='',attr='')=>`<button type=button class="${c}" onclick="${f}" ${attr}>${t}</button>`
+const input=(label,k,v='',type='text',attrs='maxlength=60 minlength=2')=>`<label>${label}<input required name="${k}" type="${type}" value="${esc(v)}" ${attrs}></label>`
+const number=(label,k,v,min,max,step=1)=>input(label,k,v,'number',`min=${min} max=${max} step=${step}`)
+const select=(label,k,opts,v)=>`<label>${label}<select name=${k}>${opts.map(o=>{let [id,t]=Array.isArray(o)?o:[o,o];return `<option value="${esc(id)}" ${id==v?'selected':''}>${esc(t)}</option>`}).join('')}</select></label>`
+const submit=t=>`<button class=black>${t}</button>`
+const form=(a,body,t,extra='{}')=>`<form onsubmit="event.preventDefault();save('${a}',this,${extra})">${body}${submit(t)}</form>`
+let s,u,admin,page='Shop',category='All',sort='Featured',query='',report='Sales',promo='',rate=0,timer,after
+const product=id=>s.products.find(p=>p.id==id),qty=id=>s.cart.find(i=>i.product==id)?.qty||0
+const categories=['Headphones','Speakers','Earbuds']
+function toast(t){
+ if(modal.open){$('#error').textContent=t;return}
+ clearTimeout(timer);$('#toast').textContent=t;$('#toast').style.display='block';timer=setTimeout(()=>$('#toast').style.display='none',3500)
+}
+async function api(a,d={}){
+ const r=await fetch('/'+a,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)})
+ const x=await r.json();if(!r.ok)throw Error(x.error);return x
+}
+function popup(title,body){
+ modal.innerHTML=`<div class=bar><h2>${title}</h2>${btn(icon('close'),'modal.close()','','aria-label=Close')}</div>${body}<div id=error role=alert></div>`
+ modal.showModal()
+}
+async function save(a,f,d={}){
+ const b=f?.querySelector('button:not([type=button])')
+ if(b)b.disabled=true
+ try{
+ let data={...(f?Object.fromEntries(new FormData(f)):{}),...d}
+ if(a=='pay'){data.net=net();data.promo=promo;data.basket=s.cart.map(i=>[i.product,i.qty,product(i.product).price]).sort((a,b)=>a[0]-b[0])}
+ const x=await api(a,data)
+ if(a=='quote'){promo=data.promo.trim().toUpperCase();rate=x.rate;summary();toast(rate?'Discount applied':'Discount removed');return}
+ modal.close()
+ if(['login','logout','signup'].includes(a)){page='Shop';promo='';rate=0;query='';category='All';sort='Featured'}
+ if(a=='pay'){page='Orders';promo='';rate=0;scrollTo(0,0)}
+ if(a=='buy')page='Suppliers'
+ if(a=='product'){query='';category='All';sort='Featured'}
+ await refresh()
+ if(['login','signup'].includes(a)&&!admin&&after){let next=after;after=null;return next()}
+ after=null
+ toast(({pay:'Payment approved · Order #'+x.order,cart:d.qty?'Cart updated':'Item removed',login:'Signed in',logout:'Signed out',signup:'Welcome to Sonora',receive:'Delivery received',buy:'Supplier order placed'})[a]||'Saved')
+ }catch(e){toast(e.message)}finally{if(b)b.disabled=false}
+}
+function auth(signup=false,next=null){
+ after=next
+ popup(signup?'Create account':'Welcome back',form(signup?'signup':'login',(signup?input('Full name','name'):'')+input('Email','email','','email','maxlength=120 pattern=".+@.+[.].+"')+input('Password','password','','password','minlength=8 maxlength=100 placeholder="At least 8 characters"'),signup?'Sign up':'Sign in')+`<div class=stack>${btn(signup?'Already registered? Sign in':'Create an account',`auth(${!signup},after)`)}${signup?'':`<div class=panel><small>Try a demo account</small><div class=row>${['Customer','Admin'].map((r,i)=>btn(r,`demo(${i})`,'soft')).join('')}</div></div>`}</div>`)
+}
+function demo(i){save('login',null,{email:(i?'admin':'nour')+'@sonora.test',password:'Sonora!26'})}
+function account(){popup('My account',form('profile',input('Full name','name',u.name)+input('Email','email',u.email,'email','maxlength=120 pattern=".+@.+[.].+"')+address(),'Save changes')+`<div class=stack>${btn('Sign out',"save('logout')",'soft')}</div>`)}
+function address(){return input('Delivery address','address',u.address,'text','minlength=5 maxlength=180 placeholder="Street, building, city"')}
+function go(p){if(!u&&p!='Shop')return auth(false,()=>go(p));page=p;refresh().catch(e=>toast(e.message));scrollTo(0,0)}
+async function refresh(){s=await api('state');u=s.user;admin=u?.role=='admin';if(admin&&page=='Shop')page='Products';render()}
+const tabs=(opts,chosen,fn)=>opts.map(k=>btn(k,fn(k),chosen==k?'selected':'')).join('')
+function render(){
+ $('header').innerHTML=btn(icon('wave')+'sonora',admin?"go('Products')":"go('Shop')",'logo')+`<nav>${admin?'<b>Admin</b>':u?btn(icon('orders')+'<span class=hide>Orders</span>',"go('Orders')",'','aria-label=Orders'):''}${btn(icon('user')+(u?esc(u.name.split(' ')[0].slice(0,12)):'Sign in'),u?'account()':'auth()')}${admin?btn('Sign out',"save('logout')",'black'):btn(icon('bag')+'Cart <span class=count>'+s.cart.reduce((t,i)=>t+i.qty,0)+'</span>',"go('Cart')",'black')}</nav>`
+ main.innerHTML=admin?`<div class=chips>${tabs(['Products','Suppliers','Promos','Reports'],page,k=>`go('${k}')`)}</div>`:''
+ if(page=='Shop'||page=='Products')shop()
+ else if(page=='Cart')cart()
+ else if(page=='Orders')orders()
+ else management()
+}
+function shop(){
+ main.innerHTML+=admin?`<div class=bar><h2>Inventory</h2>${btn(icon('plus')+'Add product','edit()','yellow')}</div><br>`:`<section class=hero><div class=label>Sonora audio</div><h1>Feel every<br>beat.</h1><p>${s.offer?'Save 15% on your order with code <b>WAVE15</b>':'Headphones, earbuds and speakers'}</p>${btn('Shop now'+icon('arrow'),"document.getElementById('shop').scrollIntoView({behavior:'smooth'})",'black')}<button class="tag" onclick="detail(1)">${esc(product(1).name)} ${icon("arrow")}</button></section>`
+ main.innerHTML+=`<div id=shop class=bar><h2>${admin?'Products':'Explore audio'}</h2><div class=search>${icon('search')}<input type=search aria-label="Search products" placeholder="Search products..." value="${esc(query)}" oninput="query=this.value;list()"></div></div><div class=chips id=filters></div><div id=list></div>`
+ list()
+}
+function list(){
+ $('#filters').innerHTML=tabs(['All',...categories,...(admin?['Low stock']:[])],category,k=>`category='${k}';list()`)+`<select aria-label="Sort products" onchange="sort=this.value;list()">${['Featured','Price ↑','Price ↓','In stock'].map(k=>`<option ${sort==k?'selected':''}>${k}</option>`).join('')}</select>`
+ let items=s.products.filter(p=>(category=='All'||category==p.category||category=='Low stock'&&p.stock<=p.threshold)&&(p.name+' '+p.category).toLowerCase().includes(query.trim().toLowerCase())&&(sort!='In stock'||p.stock))
+ if(sort.startsWith('Price'))items.sort((a,b)=>(a.price-b.price)*(sort.endsWith('↑')?1:-1))
+ $('#list').innerHTML=!items.length?'<p class=empty>No matching products. Try another search or category.</p>':admin?inventory(items):`<div class=grid>${items.map(p=>`<div><button class=photo onclick="detail(${p.id})"><img alt="${esc(p.name)}" src="/img/${p.photo}.jpg">${badge(p)}</button><div class="details bar"><div><small>${p.category}</small><h3>${esc(p.name)}</h3><b>${money(p.price)}</b></div>${btn(icon('plus'),`add(${p.id})`,'yellow plus','aria-label="Add '+esc(p.name)+'" '+(!p.stock?'disabled':''))}</div></div>`).join('')}</div>`
+}
+function badge(p){return `<span class="badge ${!p.stock?'out':p.stock<=p.threshold?'low':''}">${!p.stock?'Sold out':p.stock<=p.threshold?p.stock+' left':'In stock'}</span>`}
+function detail(id){let p=product(id);popup(esc(p.name),`<div class=stack><img src="/img/${p.photo}.jpg" alt=""><div class=bar>${p.category}${badge(p)}</div><h3>${money(p.price)}</h3>${btn('Add to cart',`add(${id})`,'black',!p.stock?'disabled':'')}</div>`)}
+function add(id){if(!u)return auth(false,()=>add(id));change(id,qty(id)+1)}
+function change(id,n){if(n>Math.min(99,product(id).stock))return toast('Quantity exceeds availability or limit of 99');save('cart',null,{id,qty:n})}
+const gross=()=>s.cart.reduce((a,i)=>a+i.qty*product(i.product).price,0),net=()=>Math.round(gross()*(100-rate)/100)
+function summary(){ $('#summary').innerHTML=`<div class=bar>Subtotal <b>${money(gross())}</b></div><div class=bar>Discount ${esc(promo)} (${rate}%) <b>− ${money(gross()-net())}</b></div><hr><div class=bar><h3>Total</h3><h3>${money(net())}</h3></div>`}
+const back=()=>btn('← Continue shopping',"go('Shop')",'soft')
+function cart(){
+ main.innerHTML=`<div class=bar><h2>Your cart</h2>${back()}</div>`
+ if(!s.cart.length){main.innerHTML+='<p class=empty>Your cart is empty.</p>';return}
+ main.innerHTML+=`<div class=split><div>${s.cart.map(({product:id,qty:q})=>{let p=product(id);return `<div class="bar line"><div class=row><img class=thumb src="/img/${p.photo}.jpg" alt=""><div><b>${esc(p.name)}</b><p>${money(p.price)} each · ${p.stock} available</p></div></div><div class="row qty">${btn('−',`change(${id},${q-1})`)}${q}${btn('+',`add(${id})`)}</div><b>${money(p.price*q)}</b>${btn(icon('close'),`change(${id},0)`,'','aria-label=Remove')}</div>`}).join('')}</div><div class=panel><h3>Checkout</h3><form style="display:flex" onsubmit="event.preventDefault();save('quote',this)"><input name=promo aria-label="Promo code" placeholder="Promo code" maxlength=16 pattern="[A-Za-z0-9]{3,16}" value="${esc(promo)}" oninput="rate=0;promo='';summary()"><button>Apply</button></form><div class=stack id=summary></div>${form('pay',address()+select('Payment method','method',['Demo card','Demo wallet','Decline test'])+'<p>Simulated payment. No real money will be charged.</p>','Pay & place order')}</div></div>`
+ summary()
+}
+function orders(){
+ main.innerHTML=`<div class=bar><h2>My orders</h2>${back()}</div><div class=stack>${s.orders.map(o=>`<article><div class=bar><h3>Order #${o.id}</h3><small>${o.placed} UTC</small></div>${o.lines.map(l=>`<div class="bar line">${esc(l.name)} × ${l.qty}<b>${money(l.qty*l.unit_price)}</b></div>`).join('')}<br><div class=bar><p>${esc(o.address)}<br>${o.method} · ${o.receipt}</p><div>${o.promo?o.promo+' − '+money(o.gross-o.net):''}<h3>Paid ${money(o.net)}</h3></div></div></article>`).join('')||'<p>No orders yet.</p>'}</div>`
+}
+
+function table(head,rows){
+ return `<div class=table><table><thead><tr>${head.map(h=>'<th>'+h+'</th>').join('')}</tr></thead><tbody>${rows.map(row=>'<tr>'+row.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')}</tbody></table>${rows.length?'':'<p class=empty>No records yet.</p>'}</div>`
+}
+function inventory(items){
+ return table(['Product','Price','Stock','Reorder at','Supplier','Actions'],items.map(p=>[`<div class=row><img class=thumb alt="" src="/img/${p.photo}.jpg"><b>${esc(p.name)}</b></div>`,money(p.price),p.stock+' '+badge(p),p.threshold,esc(s.suppliers.find(v=>v.id==p.supplier).name),btn('Edit',`edit(${p.id})`,'soft')+(s.purchases.some(b=>b.product==p.id&&!b.received)?btn('Pending',"go('Suppliers')"):p.stock<=p.threshold?btn('Reorder',`buy(${p.id})`,'yellow'):'')]))
+}
+function edit(id){
+ let p=product(id)||{stock:0,threshold:5,photo:1}
+ popup(id?'Edit product':'New product',form('product',input('Name','name',p.name)+select('Category','category',categories,p.category)+select('Photo','photo',['Retro','Black on yellow','Blush','Shelf','Desk','Monitor','Cylinder','Buds','Portable'].map((v,i)=>[i,v]),p.photo)+number('Price (EGP)','price',p.price?p.price/100:'',0.01,1000000,0.01)+`<div class=row>${number('Stock','stock',p.stock,0,1000000)}${number('Reorder at','threshold',p.threshold,0,999999)}</div>`+select('Supplier','supplier',s.suppliers.map(v=>[v.id,v.name]),p.supplier),'Save product',id?`{id:${id},previous:${p.stock}}`:'{}'))
+}
+function buy(id){popup('Reorder stock',form('buy','<b>'+esc(product(id).name)+'</b>'+number('Units','qty',20,1,10000),'Place supplier order',`{id:${id}}`))}
+function receive(id){popup('Confirm delivery',`<div class=stack>Receive all ${s.purchases.find(v=>v.id==id).qty} units into stock?${btn('Confirm receipt',`save('receive',null,{id:${id}})`,'yellow')}</div>`)}
+function purchases(data){return table(['Order','Item','Supplier','Units','Placed (UTC)','Delivery'],data.map(b=>['#'+b.id,esc(b.name),esc(b.vendor),b.qty,b.placed,b.received||btn('Receive',`receive(${b.id})`,'yellow')]))}
+function management(){
+ if(page=='Suppliers')main.innerHTML+='<h2>Supplier orders</h2><br>'+purchases(s.purchases)
+ if(page=='Promos')main.innerHTML+=`<div class=split><div><h2>Promo codes</h2><br>${table(['Code','Discount','Status',''],s.promos.map(p=>[p.code,p.percent+'%',p.active?'Active':'Inactive',btn(p.active?'Disable':'Activate',`save('toggle',null,{code:'${p.code}'})`,'soft')]))}</div><div class=panel><h3>New promo code</h3>${form('promo',input('Code','code','','text','pattern="[a-zA-Z0-9]{3,16}" maxlength=16 minlength=3')+number('Discount (%)','percent',15,1,90),'Create promo')}</div></div>`
+ if(page=='Reports'){
+ let reports={'Sales':s.sales,'Top customers':s.top,'Best sellers':s.best,'Pending orders':s.purchases.filter(v=>!v.received),'Promo usage':s.usage}
+ let records=reports[report],keys=Object.keys(records[0]||{})
+ main.innerHTML+=`<h2>Reports</h2><br><div class=metrics>${[['Net sales',money(s.sales.reduce((t,v)=>t+v.revenue,0))],['Paid orders',s.sales.reduce((t,v)=>t+v.orders,0)],['Awaiting delivery',reports['Pending orders'].length]].map(([k,v])=>`<article><small>${k}</small><h2>${v}</h2></article>`).join('')}</div><div class=chips>${tabs(Object.keys(reports),report,k=>`report='${k}';render()`)}</div>${report=='Pending orders'?purchases(records):table(keys,records.map(v=>keys.map(k=>['spent','saved','revenue','gross','discount'].includes(k)?money(v[k]):esc(v[k]))))}`
+ }
+}
+refresh().catch(e=>toast(e.message))
+</script></html>
